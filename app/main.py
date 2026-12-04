@@ -55,8 +55,10 @@ def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 @app.get("/health")
-def health():
-    return {"status": "ok"}
+def health(db: Session = Depends(db_session)):
+    from sqlalchemy import text
+    db.execute(text("SELECT 1"))
+    return {"status": "ok", "database": "connected"}
 
 @app.post("/auth/login")
 def login(body: Login, db: Session = Depends(db_session)):
