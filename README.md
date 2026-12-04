@@ -19,6 +19,15 @@ A FastAPI + PostgreSQL platform with a web dashboard, 15 specialized AI roles, p
 6. Sign in, create a client/project/task, approve and execute it. Valid API credentials and API billing are required for actual AI results.
 7. If necessary, change `CORS_ORIGINS` to the real HTTPS hostname.
 
+## Sample data for a working demo
+After the service is deployed and the database is connected, open the Render Shell for the web service and run:
+
+```bash
+python -m scripts.seed_demo
+```
+
+This idempotently creates a sample "Demo Client Portal" project and three pending-approval tasks (Software Architect, Frontend Developer, QA Engineer) under the configured administrator. Sign in as the admin, select the sample project, review each task, approve one, then execute it to demonstrate a real OpenAI API response. The seed script does not create fake completed results or call the model.
+
 ## Run locally
 Python 3.12+:
 
