@@ -1,5 +1,7 @@
 # NEXORA AI — Multi-Agent Software Agency
 
+**Demo guide:** see [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md) for deployment preflight, sample-data setup, a repeatable walkthrough, troubleshooting, and accurate demo claims.
+
 A FastAPI + PostgreSQL platform with a web dashboard, 15 specialized AI roles, project and client management, audit events, and **mandatory admin approval before AI execution**.
 
 ## Features
