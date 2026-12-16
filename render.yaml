@@ -1,3 +1,8 @@
+databases:
+  - name: nexora-postgres
+    databaseName: nexora
+    user: nexora
+    plan: free
 services:
   - type: web
     name: nexora-ai
@@ -10,7 +15,9 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.8
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: nexora-postgres
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_EMAIL
